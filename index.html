@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#170707">
+<title>ABU PANEL PRO</title>
+<style>
+:root{--red:#ff3030;--bg:#0b090a;--panel:#191214;--muted:#b9a8aa}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#7a1724 0,#241014 32%,#080608 72%);color:#fff;font-family:Arial,sans-serif;min-height:100vh;perspective:1000px}
+.wrap{max-width:520px;margin:auto;padding:18px}.brand{text-align:center;padding:22px 8px 16px}.brand h1{margin:0;color:#ff4545;font-size:32px;letter-spacing:1px;text-shadow:0 2px 0 #8b101c,0 5px 0 #5a0b13,0 9px 18px #ff202080,0 0 28px #f006;transform:rotateX(10deg)}.brand p{color:#e9bfc2;font-size:11px;letter-spacing:2px}
+.card{background:linear-gradient(145deg,#2c1a1e,#120d0f 65%);border:1px solid #78313b;border-radius:18px;padding:18px;margin:16px 0;box-shadow:0 3px 0 #5d1c27,0 8px 0 #260d12,0 18px 35px #000b,inset 0 1px 0 #ffffff18;transform:translateY(-2px);transition:transform .2s,box-shadow .2s}
+h2{font-size:18px;margin:0 0 14px}label{display:block;color:#e7cdd0;font-size:13px;margin:12px 0 6px}
+input,select{width:100%;padding:13px;border-radius:10px;border:1px solid #75404a;background:linear-gradient(180deg,#090708,#211317);color:#fff;font-size:15px;outline:none;box-shadow:inset 0 3px 8px #000b,0 1px 0 #ffffff12}
+button{border:1px solid #ff7777;border-radius:11px;padding:13px 15px;background:linear-gradient(180deg,#ff5555,#b80f20 70%);color:#fff;font-weight:bold;font-size:14px;width:100%;margin-top:12px;cursor:pointer;box-shadow:0 4px 0 #650b17,0 8px 15px #0009;text-shadow:0 1px 2px #650b17;transition:transform .12s,box-shadow .12s}button:active{transform:translateY(4px);box-shadow:0 0 0 #650b17,0 3px 8px #0008}
+.secondary{background:linear-gradient(180deg,#493038,#24171c);border:1px solid #87515b;box-shadow:0 4px 0 #170b0e,0 7px 12px #0008}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tile{background:linear-gradient(145deg,#43232a,#1b1014);border:1px solid #71313b;border-radius:13px;padding:13px;box-shadow:0 4px 0 #42141d,0 9px 16px #0008,inset 0 1px 0 #ffffff20;transform:translateY(-2px)}.tile b{display:block;color:#ff6969;margin-bottom:5px}.small{font-size:12px;color:var(--muted);line-height:1.5}.hidden{display:none}.top{display:flex;justify-content:space-between;align-items:center;gap:10px}.top button{width:auto;margin:0;padding:9px 12px}.value{font-size:22px;color:#ff6969;font-weight:bold}.range{accent-color:#ff3030;padding:0}
+.notice{font-size:11px;color:#c9b6b8;line-height:1.5}.status{color:#75e6a0;font-size:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="brand"><h1>ABU PANEL PRO</h1><p>FREE FIRE • DRAGSHOT TRAINING</p></header>
+  <section id="login" class="card">
+    <h2>🔐 Admin Login</h2>
+    <label>Username</label><input id="username" autocomplete="username" placeholder="Enter username">
+    <label>Password</label><input id="password" type="password" autocomplete="current-password" placeholder="Enter password">
+    <button onclick="login()">LOGIN</button>
+    <p id="error" class="small" style="color:#ff7777"></p>
+    <p class="notice">Demo login only. This password check runs in this browser and is not secure for a public website.</p>
+  </section>
+
+  <main id="dashboard" class="hidden">
+    <div class="card top"><div><b>Welcome, Abu 👑</b><div class="small">Galaxy M01 • Custom practice dashboard</div></div><button class="secondary" onclick="logout()">Logout</button></div>
+    <div class="grid">
+      <div class="tile"><b>🎯 Dragshot</b><span class="small">Practice your upward swipe and aim control.</span></div>
+      <div class="tile"><b>🔴 Headshot</b><span class="small">Tune sensitivity gradually in training mode.</span></div>
+      <div class="tile"><b>📱 Device</b><span class="small">Samsung Galaxy M01<br>SM-M015G/DS</span></div>
+      <div class="tile"><b>📊 Practice</b><span class="small">Track your daily sessions.</span></div>
+    </div>
+    <section class="card">
+      <h2>⚙️ Sensitivity Calculator</h2>
+      <label>General <span id="gval" class="value">90</span></label><input class="range" id="general" type="range" min="0" max="200" value="90" oninput="sync()">
+      <label>Red Dot <span id="rval" class="value">85</span></label><input class="range" id="red" type="range" min="0" max="200" value="85" oninput="sync()">
+      <label>2× Scope <span id="x2val" class="value">80</span></label><input class="range" id="x2" type="range" min="0" max="200" value="80" oninput="sync()">
+      <label>4× Scope <span id="x4val" class="value">75</span></label><input class="range" id="x4" type="range" min="0" max="200" value="75" oninput="sync()">
+      <label>Sniper Scope <span id="sval" class="value">50</span></label><input class="range" id="sniper" type="range" min="0" max="200" value="50" oninput="sync()">
+      <label>Free Look <span id="fval" class="value">70</span></label><input class="range" id="free" type="range" min="0" max="200" value="70" oninput="sync()">
+      <button onclick="saveSettings()">SAVE MY SETTINGS</button><p id="saved" class="status"></p>
+      <p class="notice">These are editable starting values, not guaranteed “perfect” settings. Test in Training Ground and adjust for comfort. This panel does not modify Free Fire.</p>
+    </section>
+    <section class="card">
+      <h2>🔫 Weapon Practice Notes</h2>
+      <label>Select weapon</label><select id="weapon"><option>M1887</option><option>M10</option><option>Desert Eagle</option></select>
+      <label>Practice notes</label><input id="notes" placeholder="Example: short upward drag felt comfortable">
+      <button onclick="saveNote()">SAVE PRACTICE NOTE</button><p id="noteSaved" class="status"></p>
+      <div id="notesList" class="small"></div>
+    </section>
+    <section class="card">
+      <h2>⏱️ Aim Practice Tracker</h2>
+      <p class="small">Complete a focused 5-minute session, then add it to your tracker.</p>
+      <button onclick="addSession()">+ ADD 5-MINUTE SESSION</button>
+      <p class="value" id="sessions">0 sessions</p>
+      <button class="secondary" onclick="resetSessions()">RESET TRACKER</button>
+    </section>
+    <section class="card">
+      <h2>🛡️ Safe-use note</h2>
+      <p class="small">Use only normal in-game settings and practice. No aimbot, mod menu, scripts, game-file changes, or anti-cheat bypass are included.</p>
+    </section>
+  </main>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+function login(){if($('username').value.trim()==='Abu' && $('password').value==='M10'){$('login').classList.add('hidden');$('dashboard').classList.remove('hidden');loadAll()}else{$('error').textContent='Wrong username or password.'}}
+function logout(){$('dashboard').classList.add('hidden');$('login').classList.remove('hidden');$('password').value=''}
+function sync(){[['general','gval'],['red','rval'],['x2','x2val'],['x4','x4val'],['sniper','sval'],['free','fval']].forEach(([a,b])=>$(b).textContent=$(a).value)}
+function saveSettings(){const data={};['general','red','x2','x4','sniper','free'].forEach(k=>data[k]=$(k).value);localStorage.setItem('abuSettings',JSON.stringify(data));$('saved').textContent='Settings saved on this device ✓'}
+function loadAll(){try{const d=JSON.parse(localStorage.getItem('abuSettings')||'null');if(d){Object.keys(d).forEach(k=>$(k).value=d[k]);sync()}}catch(e){};updateSessions();renderNotes()}
+function saveNote(){const list=JSON.parse(localStorage.getItem('abuNotes')||'[]');const note=$('notes').value.trim();if(!note){$('noteSaved').textContent='Please enter a practice note.';return}list.unshift({weapon:$('weapon').value,note});localStorage.setItem('abuNotes',JSON.stringify(list.slice(0,10)));$('notes').value='';$('noteSaved').textContent='Practice note saved ✓';renderNotes()}
+function renderNotes(){const list=JSON.parse(localStorage.getItem('abuNotes')||'[]');$('notesList').innerHTML=list.length?'<br><b>Recent notes</b><br>'+list.map(x=>'• '+escapeHtml(x.weapon)+': '+escapeHtml(x.note)).join('<br>'):'No notes saved yet.'}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function addSession(){let n=+(localStorage.getItem('abuSessions')||0);localStorage.setItem('abuSessions',++n);updateSessions()}
+function updateSessions(){$('sessions').textContent=(localStorage.getItem('abuSessions')||0)+' sessions'}
+function resetSessions(){localStorage.setItem('abuSessions','0');updateSessions()}
+</script>
+</body>
+</html>
